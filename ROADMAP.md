@@ -23,19 +23,22 @@ Candidates considered (as of 2026-12):
 
 | Option | Notes | Verdict |
 | --- | --- | --- |
+| **Own VPS API endpoint** | haohk already runs a VPS with an API endpoint. Tiny handler (e.g. POST /like) → count appended to a file + notify (mail/webhook). Zero third parties, zero accounts, full control, works for any user anywhere | ✅ **Preferred — decided 2026-12-29** |
 | GitHub stars / reactions | Needs a GitHub account; measures devs, not learners | Skip as the user-facing like |
-| Cloudflare Workers + KV | ~30 lines, free tier, own endpoint | Works, but western; kept as fallback |
+| Cloudflare Workers + KV | ~30 lines, free tier, own endpoint | Fallback if VPS is ever retired |
 | LeanCloud (CN BaaS) | **Announced shutdown 2026-01**: no new signups, service ends 2027-01 | ❌ Dead |
-| 不蒜子 Busuanzi (CN) | PV counter only, flaky (502s), no notifications, no real-name option for likes | ❌ Wrong shape |
-| 金数据 Jinshuju (CN) | One-field form, no user account needed, WeChat/email ping per submission, CSV/Excel export = "a file somewhere". Generous free tier | ✅ Preferred |
-| 腾讯云开发 CloudBase (CN) | Chinese Firebase-style; ~30-line cloud function + DB count; needs real-name verification | ✅ More control, more setup |
+| 不蒜子 Busuanzi (CN) | PV counter only, flaky (502s), no notifications | ❌ Wrong shape |
+| 金数据 Jinshuju (CN) | One-field form, WeChat/email ping, CSV export | Fallback if self-hosting becomes a chore |
+| 腾讯云开发 CloudBase (CN) | Needs real-name verification | ❌ Overkill |
 
-Decision for v2: prototype with **金数据** (form-as-endpoint), revisit CloudBase
-if volume grows. Tuck the call behind an explicit tap on the ♡ tile so the app
-stays offline-first; do not fire on load.
+v2 shape: explicit tap on the ♡ (header or tile — cosmetics, decide then) → one
+POST to the VPS endpoint → server increments a counter file and sends a
+notification. App stays offline-first: if the POST fails, fail silently, maybe
+queue one retry in localStorage. Do not fire on load.
 
-Privacy note: users are UK-based, so any counter collects at least IP-ish data
-under UK GDPR — keep the payload empty (no answers, no progress, no fingerprint).
+Privacy note: keep the payload empty (no answers, no progress, no fingerprint);
+the server still sees an IP, so state that in a one-line privacy note when the
+feature ships.
 
 ### Other v2 candidates
 
