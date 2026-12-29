@@ -1,6 +1,6 @@
 # Life in the UK Test — revision notes (full text)
 
-Source: https://haohk.github.io/life-in-the-uk-test/notes.html
+Source: https://haohk.me/life-in-the-uk-test/notes.html
 Author: an independent study aid, not affiliated with GOV.UK. Questions and
 notes are original, written from public facts.
 Facts are current to 2026; where the 3rd-edition handbook (2013) has been

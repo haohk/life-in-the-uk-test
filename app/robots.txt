@@ -1,5 +1,5 @@
 # Life in the UK Test — practice app
-# https://haohk.github.io/life-in-the-uk-test/
+# https://haohk.me/life-in-the-uk-test/
 
 User-agent: *
 Allow: /
@@ -52,4 +52,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://haohk.github.io/life-in-the-uk-test/sitemap.xml
+Sitemap: https://haohk.me/life-in-the-uk-test/sitemap.xml

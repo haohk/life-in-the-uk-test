@@ -161,7 +161,7 @@ const CHIP = {
  * from Cheat_Sheet.md, and both carry its hash so a stale build is obvious. */
 
 const APP = path.join(ROOT, 'app');
-const SITE = 'https://haohk.github.io/life-in-the-uk-test';
+const SITE = 'https://haohk.me/life-in-the-uk-test';
 
 /* One cache-busting stamp for the whole site: the one already on app/index.html.
  * The deploy rewrites that to the commit SHA, and the static pages follow it. */

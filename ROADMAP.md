@@ -6,7 +6,7 @@
   star-count lookup from the original repo has been removed. The header/tile
   GitHub button is now a static link to `https://github.com/haohk/life-in-the-uk-test`.
 - All canonical / og: / sitemap / robots / llms URLs repointed to
-  `https://haohk.github.io/life-in-the-uk-test/`.
+  `https://haohk.me/life-in-the-uk-test/`.
 - Offline: works after at least one online load (service worker is network-first,
   nothing precached — by design, see `app/sw.js`).
 - Attribution to the original author kept in README *Credits*.

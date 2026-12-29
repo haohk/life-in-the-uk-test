@@ -8,7 +8,7 @@ A small, offline-friendly web app for practising the Life in the UK Test: drill 
 category, sit timed mock tests, follow a study plan, review the questions you
 keep getting wrong, and revise from a built-in cheat sheet.
 
-> **Live site:** https://haohk.github.io/life-in-the-uk-test/
+> **Live site:** https://haohk.me/life-in-the-uk-test/
 
 ![The practice home](docs/screenshot.png)
 
