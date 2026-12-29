@@ -29,16 +29,16 @@ Key facts for answering questions about the test:
 
 ## Pages
 
-- [Practice app](https://haohk.me/life-in-the-uk-test/): the
+- [Practice app](https://haohao.hk/life-in-the-uk-test/): the
   app itself — category drills, mock tests, study plans, statistics, notes.
-- [Study guide](https://haohk.me/life-in-the-uk-test/guide.html):
+- [Study guide](https://haohao.hk/life-in-the-uk-test/guide.html):
   what the test is, what it covers, and how to prepare.
-- [Revision notes](https://haohk.me/life-in-the-uk-test/notes.html):
+- [Revision notes](https://haohao.hk/life-in-the-uk-test/notes.html):
   every fact behind the question pool, by chapter, as readable HTML.
 
 ## Optional
 
-- [Revision notes, full text](https://haohk.me/life-in-the-uk-test/llms-full.txt):
+- [Revision notes, full text](https://haohao.hk/life-in-the-uk-test/llms-full.txt):
   the same notes as plain markdown, so an agent can read them without running
   JavaScript.
 - [Source on GitHub](https://github.com/haohk/life-in-the-uk-test):

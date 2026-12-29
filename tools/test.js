@@ -318,7 +318,7 @@ check('app.js registers the service worker', /serviceWorker\.register\('sw\.js\?
 
 section('Search & AI');
 
-const SITE = 'https://haohk.me/life-in-the-uk-test';
+const SITE = 'https://haohao.hk/life-in-the-uk-test';
 const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '');
 
 const robots = read(path.join(APPDIR, 'robots.txt'));
