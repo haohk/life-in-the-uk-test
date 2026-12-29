@@ -1,21 +1,51 @@
 /* Life in the UK Test — offline cache.
  *
- * Strategy: network-first. Every same-origin GET goes to the network and a copy
- * is cached on the way back; when the network is unavailable the cached copy is
- * served instead (and index.html for a navigation, so the app still opens from
- * the home screen). Nothing is precached, so a cold offline start needs one
- * earlier online visit — but a file can never be served stale, which matters
- * because the deploy stamps a new `?v=` on every release.
+ * Two layers:
  *
- * The `?v=<commit>` on this script's own URL names the cache, so a new deploy
- * gets a fresh cache and activate() drops the previous one.
+ * 1. PRECACHE at install: the shell (HTML/CSS/JS/manifest/icons) and the whole
+ *    question pool are cached when the service worker first installs — which
+ *    happens on the user's first online visit, and again for every new deploy
+ *    (the `?v=` stamp below changes the SW URL, so the browser re-installs).
+ *    Offline therefore works after ONE online visit, deterministically, even if
+ *    the user goes offline before touching the tabs.
+ *
+ * 2. RUNTIME network-first for everything else same-origin: a fresh copy is
+ *    served when online and cached on the way back; offline falls back to the
+ *    cache. Files can never be served stale, because each deploy's new `?v=`
+ *    names a new cache and activate() drops the old one.
+ *
+ * Navigations that miss the cache fall back to the cached index.html.
  */
 
 const VERSION = new URL(self.location.href).searchParams.get('v') || 'dev';
 const CACHE = 'liuk-' + VERSION;
 const PREFIX = 'liuk-';
 
-self.addEventListener('install', () => self.skipWaiting());
+const PRECACHE = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/styles.css',
+  'js/app.js',
+  'data/questions/index.json',
+  'data/questions/values_principles.json',
+  'data/questions/what_is_uk.json',
+  'data/questions/history.json',
+  'data/questions/modern_society.json',
+  'data/questions/government_law.json',
+  'data/cheatsheet.json',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      // allSettled: one flaky file must not veto the whole install — the
+      // runtime network-first layer still covers whatever was missed.
+      .then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(new Request(u, { cache: 'reload' })))))
+      .then(() => self.skipWaiting())
+  );
+});
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -54,6 +84,9 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(req).then((hit) => {
           if (hit) return hit;
+          // Data files have no sensible substitute — fail this request and let
+          // the app's own error handling speak, rather than feeding it HTML.
+          if (/^\/(data|manifest)/.test(url.pathname)) return Response.error();
           if (req.mode === 'navigate') {
             return caches.match('index.html').then((page) => page || Response.error());
           }

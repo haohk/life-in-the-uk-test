@@ -7,8 +7,9 @@
   GitHub button is now a static link to `https://github.com/haohk/life-in-the-uk-test`.
 - All canonical / og: / sitemap / robots / llms URLs repointed to
   `https://haohao.hk/life-in-the-uk-test/`.
-- Offline: works after at least one online load (service worker is network-first,
-  nothing precached — by design, see `app/sw.js`).
+- Offline: works after one online visit. The service worker **precaches** the
+  shell + question pool at install and is otherwise network-first for the rest
+  (see `app/sw.js`); the `?v=` stamp rotates the cache on every deploy.
 - Attribution to the original author kept in README *Credits*.
 
 ## v2 ideas
